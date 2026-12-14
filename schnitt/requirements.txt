@@ -1,0 +1,7 @@
+# Schnitt-Paket (zusätzlich zur Vorlage). Getestet mit Python 3.11/3.12; mediapipe gibt es oft nicht für die allerneueste Python-Version.
+faster-whisper>=1.0
+mediapipe>=0.10.14
+opencv-python>=4.8
+numpy
+pillow
+playwright>=1.44

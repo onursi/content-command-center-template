@@ -1,0 +1,18 @@
+<!-- Beispiel-Karte für karten_look.py. Zwei Szenen: eine Textkachel, dann echtes Material im Fenster.
+     Aufruf mit Material: --material demo=pfad/zum/clip.mp4 -->
+<div class="sc" id="s1">
+ <div class="box" style="left:110px;top:60px;width:684px;height:300px;padding:40px 50px">
+  <div class="lab" style="margin-bottom:24px">Notizen.md</div>
+  <div class="big" id="t1"></div>
+ </div>
+</div>
+<div class="sc" id="s2">
+ <div class="win" style="left:92px;top:40px;width:720px;height:470px"><div class="wb"><i></i><i></i><i></i></div><img class="mm" data-d="demo" data-ab="4" width="720" height="440" style="object-fit:cover"></div>
+</div>
+<script>
+KAPITEL = "Beispiel";
+SZENEN = w => [["s1", 0, 4, ICO('<path d="M9 6h11M9 12h11M9 18h11"/>'), 'Erst die <span class="g">Idee</span>', "Schritt 1"],
+               ["s2", 4, 99, ICO('<circle cx="12" cy="12" r="7"/>'), 'Dann <span class="g">zeigen</span>', "Schritt 2"]];
+NOTIZEN = w => [["nur Notizen?", 1.5, 3.6, 470, 470]];
+ANIMIERE = (t, w) => { tip($("t1"), "Notizbuch", .3); };
+</script>

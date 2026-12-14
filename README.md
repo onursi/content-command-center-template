@@ -60,6 +60,7 @@ flowchart TD
 | **Aussehen** | 30 Farbwelten und Animationen, am PC mit Seitenleiste, am Handy mit Leiste unten, als Web-App installierbar |
 | **Rohaufnahme** | Upload direkt aus dem Board (auch vom Handy, gestreamt, bis 8 GB), mehrere Anläufe pro Video |
 | **Schnitt-Agent** | Zwei Freigaben im Board: Roh-Schnitt + Storyboard, dann fertiges Video. Korrekturen als Text, der Agent setzt nur diese um |
+| **Schnitt-Paket** | Werkzeuge und Anleitung für den fertigen Clip: Versprecher und Pausen raus, Tempo, Farbe, Stimme, Ein-Wort-Untertitel, Karte mit Grafiken, freigestellte Person, Klänge. Läuft lokal, auch ohne Board. [schnitt/ANLEITUNG.md](schnitt/ANLEITUNG.md) |
 | **Planen** | Datum, Uhrzeit, Plattformen. Ein Termin ist das Ja zum Hochladen. Knopf „Jetzt posten“ |
 | **Upload-Agent** | Lädt fällige Videos hoch (Claude in Chrome oder Composio), prüft Kanal und Konto, hakt erst nach Sichtprüfung ab |
 | **Fehlerweg** | Sperre gegen Doppel-Uploads (45 Min.), Fehler rot auf der Karte, erneuter Versuch erst nach deinem Klick |
@@ -181,6 +182,7 @@ Prüf die Datei danach mit dem Auge. Der Agent komprimiert nie selbst, damit nic
 | `einstellungen.py` | Liest `config.example.json`, `config.json` und `.env` |
 | `geplante-aufgaben/*.md` | Aufträge für Upload- und Schnitt-Agent. Platzhalter wie `{{YOUTUBE_KANAL}}` kommen aus `config.json` |
 | `demo/` | Ausgedachte Beispielvideos und `erzeugen.py`, das sie neu baut |
+| `schnitt/` | Schnitt-Paket: `ANLEITUNG.md`, Werkzeuge in `werkzeuge/`, Skill für Claude Code in `skill/`, eigene `requirements.txt` |
 
 ## Sicherheit
 
@@ -225,8 +227,9 @@ Danke an das Community-Review, das mehrere dieser Punkte gefunden hat.
 - **Claude in Chrome:** Der Browser-Weg braucht ein offenes Chrome mit der Erweiterung und angemeldeten Konten.
   Das Datei-Werkzeug nimmt höchstens etwa 10 MB; größere Videos meldet der Agent als Fehler, statt sie zu komprimieren.
   Oberflächen von TikTok und YouTube ändern sich, dann muss der Auftrag angepasst werden.
-- **Schnitt-Agent:** Der mitgelieferte Auftrag ist ein Gerüst. Gute Ergebnisse brauchen deine eigenen Regeln (Stil, Grafik, Untertitel),
-  einen Transkribierer wie faster-whisper und Rechenleistung. Er legt nur vor, gibt nie selbst frei und postet nie.
+- **Schnitt-Agent:** Der Auftrag nutzt das Schnitt-Paket (`schnitt/`), wenn es eingerichtet ist. Es liefert einen festen Look
+  (Karte oben, Kamera unten). Andere Looks brauchen deine eigenen Regeln. Rendern braucht Rechenleistung (etwa 1–3 Minuten pro 10 Sekunden).
+  Er legt nur vor, gibt nie selbst frei und postet nie.
 - **Kein Login im Board.** Der Server hört standardmäßig nur auf `127.0.0.1`. Fürs Handy einen privaten Tunnel nutzen
   (z. B. Tailscale) und dessen Namen in `sicherheit.erlaubte_hosts` eintragen, nie offen ins Internet stellen.
   Wer das Board im Tunnel öffnen kann, kann auch das Token lesen: Der Tunnel muss privat bleiben.

@@ -16,8 +16,9 @@ Melde unterwegs mit `schnitt_fortschritt`, woran du bist (der Nutzer sieht das i
 - Zwei Kontrollpunkte im Board, nicht im Chat: Roh-Schnitt + Storyboard → `rohschnitt_vorlegen`, fertiges Video → `video_vorlegen`.
 - Nie selbst auf „fertig“ setzen, nie posten oder hochladen. Alle Dateien in den `arbeitsordner` aus dem Auftrag.
 - Inhalt nicht erfinden. Was in keinem Anlauf sauber gesagt wurde, in der Notiz benennen statt glätten.
-- Hast du eigene Schnitt-Skills (Stil, Grafiken, Untertitel), lade sie jetzt und halte dich daran.
-  Für Grafiken und Animationen eignet sich HyperFrames (HTML-Kompositionen, lokal gerendert).
+- Ist das Schnitt-Paket eingerichtet (`schnitt/werkzeuge/einrichten.py` meldet „Alles bereit.“), arbeite nach `schnitt/ANLEITUNG.md`
+  bzw. dem Skill `talking-head-schnitt`: Roh-Schnitt = Schritte 1–5, fertiges Video = Schritte 6–8.
+- Hast du eigene Schnitt-Skills (Stil, Grafiken, Untertitel), gehen sie vor. Für andere Looks eignet sich HyperFrames.
 
 ## Phase „rohschnitt“ (Status wartet oder korrektur)
 1. Rohdatei aus `rohdatei`. Ist `weitere_rohdateien` nicht leer, gibt es mehrere Anläufe desselben Inhalts:

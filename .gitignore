@@ -23,3 +23,9 @@ arbeit/
 !.env.example
 *.key
 *.pem
+
+# Schnitt-Paket: geladene Modelle, erzeugte Klänge, Umgebung, Arbeitsordner
+schnitt/.venv/
+schnitt/werkzeuge/modelle/
+schnitt/werkzeuge/klaenge/
+schnitt/projekte/

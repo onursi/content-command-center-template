@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Karten-Look, gewählt nach Blindproben mehrerer Varianten.
+   Schwarz-Weiß-Grau. Kopf: kleine Kapitelzeile + große Überschrift mittig (Schlüsselwort in grauer Box <span class="g">).
+   Hinweise als schwarze Pille. Untertitel ein Wort. Bildwechsel MODI (voll/schwarz). Ende als Beschreibung mit Profilbild (ENDE). */
+:root{--acc:#17181D;--cam-top:836px;--ink:#17181D;--mut:#8A8478}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Switzer',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.cam{position:absolute;left:88px;top:1088px;width:904px;height:764px;border-radius:32px;overflow:hidden;z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.cam img{position:absolute;left:-88px;top:calc(var(--cam-top) - 1088px);width:1080px;height:1016px;filter:brightness(.95) contrast(1.03) saturate(.9)}
+.card{position:absolute;left:88px;top:162px;width:904px;height:902px;z-index:3;border-radius:32px;overflow:hidden;
+ background:#FFFFFF;border:1px solid rgba(0,0,0,.07);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 #fff}
+.head{display:flex;align-items:center;justify-content:center;height:110px;padding:0 38px;border-bottom:1px solid rgba(0,0,0,.07)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.badge,.chip{display:none!important}
+.badge img{width:34px;height:34px}
+.title{font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1.05;white-space:nowrap;color:#0A0A0C}
+.title .g{display:inline-block;padding:0 16px 4px;border-radius:12px;background:#EDEDF0}
+#kicker{font-size:22px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#9A9088;white-space:nowrap;line-height:1}
+#kicker b{color:#17181D;font-weight:800}
+.dot{width:8px;height:8px;border-radius:50%;background:#17181D}
+.lab{font-family:'JetBrains Mono';font-size:17px;text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
+.body{position:absolute;left:0;top:110px;width:904px;height:792px}
+.sc{position:absolute;inset:0;opacity:0}
+.box{position:absolute;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.big{font-size:84px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.mid{font-size:40px;font-weight:600;letter-spacing:-.02em}
+/* Hinweis-Pille (statt oranger Handschrift): NOTIZEN = w => [[text, von, bis, x, y], …] in Kartenpixeln */
+.hand{position:absolute;z-index:6;padding:14px 28px;border-radius:999px;background:#17181D;color:#fff;font-weight:700;font-size:34px;letter-spacing:-.015em;line-height:1.1;white-space:nowrap;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.row{display:flex;align-items:center;gap:22px;height:84px;padding:0 26px;margin-bottom:10px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 6px 16px rgba(0,0,0,.05)}
+.row.top{background:#F4F4F5;border-color:rgba(0,0,0,.18)}
+.ic{width:46px;height:46px;border-radius:12px;background:rgba(0,0,0,.035);border:1px solid rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;color:#5A5650;flex-shrink:0}
+.rt{font-size:33px;font-weight:600;letter-spacing:-.015em;flex:1}
+.bar{width:170px;height:8px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:#17181D;transform-origin:left}
+.person{position:absolute;left:0;top:var(--cam-top);width:1080px;height:1016px;z-index:4;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.22));
+ clip-path:polygon(0 0,1080px 0,1080px 252px,992px 252px,992px 960px,88px 960px,88px 252px,0 252px)}
+.sub{position:absolute;left:88px;right:88px;top:826px;z-index:6;text-align:center;font-family:'Switzer';font-weight:800;font-size:70px;letter-spacing:-.02em;line-height:1.05;white-space:nowrap;
+ color:var(--ink);text-shadow:0 2px 10px rgba(255,255,255,.9),0 0 26px rgba(255,255,255,.7)}
+.sub span{display:inline-block;margin:0 .12em}
+.sub .on{color:var(--ink)}
+.sub.aufbild{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.55)}
+.sub.aufbild .on{color:#fff}
+.tl{height:16px;border-radius:8px;background:rgba(0,0,0,.09);margin-bottom:20px}
+.dev{position:absolute;display:flex;flex-direction:column;align-items:center;gap:16px}
+.dev .lab{color:#5A5650}
+.ok{position:absolute;width:44px;height:44px;border-radius:50%;background:#17181D;display:flex;align-items:center;justify-content:center}
+.lst{display:flex;align-items:center;gap:24px;height:78px;padding:0 26px;margin-bottom:10px;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 6px 16px rgba(0,0,0,.05)}
+.num{width:52px;height:52px;border-radius:14px;background:#17181D;border:0;color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center}
+.win{position:absolute;border-radius:20px;overflow:hidden;background:#0D0E12;border:1px solid rgba(0,0,0,.25);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.win .wb{height:30px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#1A1B20}.win .wb i{width:11px;height:11px;border-radius:50%;background:#3A3B42}
+.win img{display:block}
+.phone{position:absolute;border-radius:34px;overflow:hidden;border:7px solid #17181D;box-shadow:0 18px 40px rgba(0,0,0,.25);background:#000}
+.phone img{display:block}
+.lst b{font-size:36px;font-weight:700;letter-spacing:-.02em}
+/* Bühne: Material füllt die ganze Karte samt Kopfzeile,
+   sauber an den runden Kartenrand geschnitten, nichts ragt heraus, kein weißer Streifen. Nutzung: <div class="sc buehne" id="sN"><div class="win"><img class="mm" …></div>…</div> */
+/* Unten bleibt die weiße Fläche für den Untertitel frei (Untertitel nie auf dem Bild). Das Fenster selbst wächst nicht (sonst rutschen Schild und Rand weg),
+   nur das Bild darin darf zoomen – sauber am Bühnenrand abgeschnitten. */
+/* 10/80/10: oben 90 px weißer Streifen, 722 px Bild,
+   unten 90 px frei – dort ragt der Kopf aus dem Kamerabild über die Karte.
+   Der Modellname steht als kleines Schild im Bild; die Kopfzeile wird vom weißen Streifen verdeckt. */
+.sc.buehne{top:-110px;height:812px;z-index:4;background:#FFFFFF}
+.sc.buehne .win{left:0!important;top:90px!important;width:904px!important;height:722px!important;border-radius:0!important;border:0!important;box-shadow:0 1px 0 rgba(0,0,0,.08)!important;transform:none!important}
+.sc.buehne .win .wb{display:none}
+.sc.buehne .win .mm{width:100%!important;height:100%!important;object-fit:cover}
+/* Bildwechsel: MODI = w => [["voll", von, bis], ["schwarz", von, bis, html], …]
+   voll = Kamera im Vollbild (1,22×), schwarz = große weiße Schrift auf Schwarz (Zusatz in grauer Box: <span class="g">). */
+#vollbild,#schwarzbild{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:5;display:none;overflow:hidden;background:#000}
+#vollbild:after{content:'';position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75))}
+#vollbild img{position:absolute;left:-119px;top:-384px;width:1318px;height:2342px}
+#schwarzbild .gt{position:absolute;left:110px;right:110px;top:560px;color:#fff;font-weight:800;font-size:132px;letter-spacing:-.04em;line-height:1.02;text-align:left}
+#schwarzbild .gt .g{display:inline-block;margin-top:26px;padding:10px 22px;border-radius:14px;background:#2A2B30;color:#D8D8DC;font-size:64px;letter-spacing:-.02em}
+.frame.m-voll #vollbild,.frame.m-schwarz #schwarzbild{display:block}
+.frame.m-voll .sub,.frame.m-schwarz .sub{top:1300px!important;font-size:88px!important;color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.5)!important}
+.frame.m-voll .sub .on,.frame.m-schwarz .sub .on{color:#fff!important}
+/* Ende als Handlung: Beschreibung mit Profilbild, Satz tippt sich ein, Block erscheint, Speichern füllt sich.
+   ENDE = w => ({szene:"s7", ab:w(128), name:"@deinkanal", bild:"profil.jpg", satz:"Hier ist mein Prompt für dich ↓", block:"Prompt · Automatisierung",
+                 zeichen:"logo.svg", block_ab:w(133), speichern_ab:w(135), gespeichert_ab:w(136)})
+   name/bild/zeichen sind freiwillig; die Dateien liegen neben karte.html. */
+#be{position:absolute;left:72px;top:40px;width:760px;border-radius:28px;background:#fff;border:1px solid rgba(0,0,0,.07);box-shadow:0 18px 40px rgba(0,0,0,.08);padding:30px 34px;opacity:0;display:none}
+#be .kopf{display:flex;align-items:center;gap:18px}
+#be .ava{width:76px;height:76px;border-radius:50%;object-fit:cover}
+#be .nm{font-size:32px;font-weight:800;letter-spacing:-.02em;color:#0A0A0C}
+#be .lb{font-size:22px;font-weight:600;color:#8C8C93;margin-top:2px}
+#be .tx{margin-top:24px;font-size:34px;font-weight:600;line-height:1.3;color:#17181D;min-height:46px}
+#be .pr{margin-top:20px;border-radius:18px;background:#F2F2F4;padding:20px 24px;display:flex;gap:18px;align-items:flex-start}
+#be .pr img{width:46px;height:46px}
+#be .pr .t{font-size:26px;font-weight:700;color:#17181D}
+#be .pr .tl{background:rgba(0,0,0,.10)}
+#sv{position:absolute;right:30px;top:30px;display:flex;align-items:center;gap:16px;padding:12px 24px 12px 16px;border-radius:999px;background:#17181D;color:#fff;font-size:26px;font-weight:700;opacity:0;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+#sv svg{width:34px;height:34px}
+/* Farbakzent: AKZENT = "#hex" für das ganze Video
+   oder 8. Feld je Szene (z. B. Markenfarbe des gezeigten Tools). Ohne Angabe bleibt Look E schwarz-weiß.
+   Färbt: Hintergrund-Leuchten hinter der Karte, Schlüsselwort-Box, Kapitelwort, Hinweis-Pille, Nummern, Speichern-Pille, Schwarzbild. */
+.frame.farbig{background:radial-gradient(90% 62% at 50% 30%,color-mix(in srgb,var(--akz) 55%,#000) 0%,color-mix(in srgb,var(--akz) 16%,#000) 52%,#000 88%)}
+.farbig .title .g{background:var(--akz);color:#fff}
+.farbig #kicker b{color:var(--akz)}
+.farbig .hand,.farbig #sv,.farbig .num{background:var(--akz)}
+.farbig .card{box-shadow:0 30px 90px color-mix(in srgb,var(--akz) 45%,transparent),0 0 0 2px color-mix(in srgb,var(--akz) 60%,transparent)}
+.farbig #schwarzbild{background:radial-gradient(90% 60% at 50% 40%,color-mix(in srgb,var(--akz) 45%,#000) 0%,#000 85%)}
+.farbig #schwarzbild .gt .g{background:var(--akz);color:#fff}
+/*KARTE_STIL*/
+</style></head><body>
+<div class="frame">
+ <div class="cam"><img id="kam"></div>
+ <section class="card">
+  <header class="head"><div class="brand"><div class="badge" id="badge"></div><span id="kicker"></span><h1 class="title" id="title"></h1></div><div class="chip"><span class="dot"></span><span id="chip"></span></div></header>
+  <div class="body">
+<!--KARTE-->
+  </div>
+  <div class="hand" id="hand"></div>
+ </section>
+ <img class="person" id="per">
+ <div id="vollbild"><img class="mm" data-d="voll" data-ab="0"></div>
+ <div id="schwarzbild"><div class="gt" id="gt"></div></div>
+ <div class="sub" id="sub"></div>
+</div>
+<div id="be">
+ <div class="kopf"><img class="ava" id="beava" hidden><div><div class="nm" id="benm">Du</div><div class="lb">Beschreibung</div></div></div>
+ <div class="tx" id="betx"></div>
+ <div class="pr" id="bepr"><img id="bezei" hidden><div style="flex:1"><div class="t" id="bet"></div><div class="tl" style="width:92%;margin-top:14px"></div><div class="tl" style="width:76%"></div><div class="tl" style="width:84%"></div></div></div>
+ <div id="sv"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path id="svp" d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg><span id="svt">Abspeichern</span></div>
+</div>
+<script>
+// Fester Rahmen „Karten-Look“. Die Karte selbst (Szenen, Grafiken, echtes Material) liefert je Video der Agent in karte.html.
+// karte.html setzt in einem <script>: SZENEN = w => [[id, von, bis, symbolHtml, titel, chip, kapitel?], …];
+//   titel darf HTML enthalten: 'Sag, <span class="g">was du willst</span>' (Schlüsselwort in grauer Box).
+//   Kapitelzeile: 7. Feld (HTML, z. B. 'Automatisierung · <b>Schritt 2</b>') oder KAPITEL = "Automatisierung" → „KAPITEL · <b>chip</b>“.
+// optional NOTIZEN = w => [[text, von, bis, x, y], …] (schwarze Pille), MODI = w => [["voll"|"schwarz", von, bis, html?], …],
+//   ENDE = w => ({szene, ab, name, bild, satz, block, zeichen, block_ab, speichern_ab, gespeichert_ab}), AUFBAU = w => {…} einmal, ANIMIERE = (t, w) => {…} je Bild.
+// w(i) = Startzeit des i-ten Worts (woerter.json). Echtes Material: <img class="mm" data-d="name" data-ab="Sekunden">.
+// Akzent ist Schwarz (--acc), Grau für Boxen. Farbakzent: AKZENT = "#RRGGBB" oder 8. Szenenfeld, siehe Stilangaben.
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+let WT=[],T=0,SZ=[],HN=[],GRUPPEN=[],MD=[],EN=null;const w=i=>WT[Math.max(0,Math.min(WT.length-1,i))];
+const tip=(el,txt,t0,d=.035)=>{el.textContent=txt.slice(0,clamp(Math.floor((T-t0)/d)+1,0,txt.length))};
+const ICO=(p)=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2A2B31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+var SZENEN,NOTIZEN,AUFBAU,ANIMIERE,MODI,ENDE,KAPITEL,AKZENT;
+</script>
+<!--KARTE_SKRIPT-->
+<script>
+window.setWords=(wt,ws)=>{WT=wt;
+  SZ=(SZENEN?SZENEN(w):[]);HN=(NOTIZEN?NOTIZEN(w):[]);MD=(MODI?MODI(w):[]);EN=(ENDE?ENDE(w):null);
+  for(const x of ws)GRUPPEN.push([x]);   // Untertitel: ein Wort (Look E)
+  if(EN&&$(EN.szene)){const b=$('be');b.style.display='block';$(EN.szene).appendChild(b);$('bet').textContent=EN.block||'';$('benm').textContent=EN.name||'Du';
+   if(EN.bild){$('beava').src=EN.bild;$('beava').hidden=false}if(EN.zeichen){$('bezei').src=EN.zeichen;$('bezei').hidden=false}}
+  if(AUFBAU)AUFBAU(w);return {szenen:SZ.length,fehlend:SZ.filter(s=>!$(s[0])).map(s=>s[0]).concat(EN&&!$(EN.szene)?[EN.szene]:[]),
+   rand:document.querySelector('.card > .body')?'':'Die Kartenfläche (.body) wurde aus der Karte herausgenommen. Nichts darf über den Kartenrand ragen: für große Bilder class="sc buehne" nehmen.'}};
+let kopf='';
+const kapitel=s=>s[6]||(KAPITEL?`${KAPITEL} · <b>${s[5]||''}</b>`:(s[5]?`<b>${s[5]}</b>`:''));
+window.setT=async(t,k,p)=>{T=t;
+ const kam=$('kam'),per=$('per');if(k){kam.src=k;per.src=p;await kam.decode();await per.decode()}
+ const warte=[];
+ document.querySelectorAll('.mm').forEach(m=>{const d=m.dataset.d,ab=+m.dataset.ab||0,i=Math.min(+m.dataset.n||1,Math.max(1,Math.floor((t-ab)*30)+1));
+  if(d==='voll'&&!MD.some(x=>x[0]==='voll'))return;   // Vollbild nur laden, wenn es gebraucht wird
+  const src=`m/${d}/${String(i).padStart(4,'0')}.jpg`;if(m.getAttribute('src')!==src){m.setAttribute('src',src);warte.push(m.decode().catch(()=>0))}});
+ await Promise.all(warte);
+ for(const s of SZ){const el=$(s[0]);if(!el)continue;
+  const a=ease((t-s[1])/.35)*(1-clamp((t-(s[2]-.22))/.22));
+  el.style.opacity=a;el.style.transform=`translateY(${(1-ease((t-s[1])/.35))*30}px)`;el.style.filter=a<.99?`blur(${(1-a)*10}px)`:'none';
+  if(t>=s[1]&&t<s[2]&&kopf!==s[0]){kopf=s[0];$('badge').innerHTML=s[3]||'';$('title').innerHTML=s[4]||'';$('chip').textContent=s[5]||'';$('kicker').innerHTML=kapitel(s)}}
+ // Farbakzent: Szenenfarbe (8. Feld) oder AKZENT, weich überblendet (0,4 s)
+ {const fr=document.querySelector('.frame');let alt=null,neu=null,t0=-9;
+  for(const s of SZ){const c=s[7]||AKZENT||null;if(t>=s[1]){if(c!==neu){alt=neu;neu=c;t0=s[1]}}}
+  if(!SZ.length&&AKZENT)neu=AKZENT;
+  const hx=c=>{c=c.replace('#','');return [0,2,4].map(i=>parseInt(c.slice(i,i+2),16))};
+  if(neu){const k=ease((t-t0)/.4),a=hx(alt||neu),b=hx(neu),m=a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+   fr.classList.add('farbig');fr.style.setProperty('--akz',`rgb(${m.join(',')})`)}else{fr.classList.remove('farbig');fr.style.removeProperty('--akz')}}
+ if(ANIMIERE)ANIMIERE(t,w);
+ // Hinweis-Pille
+ const h=$('hand');let on=false;
+ for(const n of HN){if(t>=n[1]-.02&&t<n[2]+.25){on=true;if(h.textContent!==n[0])h.textContent=n[0];
+   const a=back((t-n[1])/.4);h.style.left=n[3]+'px';h.style.top=n[4]+'px';
+   h.style.opacity=clamp((t-n[1])/.15)*(1-clamp((t-n[2])/.25));h.style.transform=`scale(${.8+.2*a})`}}
+ if(!on)h.style.opacity=0;
+ // Bildwechsel
+ {const m=MD.find(x=>t>=x[1]&&t<x[2]);const f=document.querySelector('.frame');
+  f.classList.toggle('m-voll',!!m&&m[0]==='voll');f.classList.toggle('m-schwarz',!!m&&m[0]==='schwarz');
+  if(m&&m[0]==='schwarz'&&$('gt').innerHTML!==m[3])$('gt').innerHTML=m[3]}
+ // Ende als Handlung
+ if(EN){const a=back((t-EN.ab)/.45);$('be').style.opacity=clamp((t-EN.ab)/.15);$('be').style.transform=`translateY(${(1-a)*50}px) scale(${.94+.06*a})`;
+  tip($('betx'),EN.satz||'',EN.ab+.3,.035);
+  const ba=EN.block_ab??EN.ab+.8,b2=back((t-ba)/.4);$('bepr').style.opacity=clamp((t-ba)/.15);$('bepr').style.transform=`translateY(${(1-b2)*24}px)`;
+  const sa=EN.speichern_ab??EN.ab+1.4,s2=back((t-sa)/.4);$('sv').style.opacity=clamp((t-sa)/.15);$('sv').style.transform=`scale(${.8+.2*s2})`;
+  const voll=t>=(EN.gespeichert_ab??sa+.5)+.15;$('svp').setAttribute('fill',voll?'#fff':'none');$('svt').textContent=voll?'Gespeichert':'Abspeichern'}
+ // Untertitel
+ const s=$('sub');s.innerHTML='';
+ // Bühne aktiv: Untertitel an der Unterkante des großen Bildes, weiß mit dunklem Schatten (oben verdecken die Reiter der App).
+ // Pro Szene verstellbar: data-sub-y="1450" (Seitenpixel, Oberkante der Schrift), z. B. unter den Mund, wenn man nah an der Kamera ist.
+ const bz=SZ.find(x=>t>=x[1]&&t<x[2]&&$(x[0])&&$(x[0]).classList.contains('buehne'));const bu=!!bz;
+ const gr=bu?62:70;s.style.top=bu?(($(bz[0]).dataset.subY||886)+'px'):'';s.classList.toggle('aufbild',bu);
+ for(let i=0;i<GRUPPEN.length;i++){const g=GRUPPEN[i],ende=i+1<GRUPPEN.length?GRUPPEN[i+1][0].s:g[g.length-1].e+.3;
+  if(g[0].s<=t&&t<ende){s.innerHTML=g.map(x=>{const on=x.s<=t&&t<x.e+.05;const a=ease((t-x.s)/.12);
+    return `<span class="${on?'on':''}" style="transform:scale(${on?1.06-.06*a:1})">${x.w}</span>`}).join('');
+    s.style.fontSize=gr+'px';const br=[...s.children].reduce((m,c)=>m+c.offsetWidth+17,0);
+    // Bühne: Untertitel bleibt innerhalb des Bildes (904 px breit) → höchstens 820 px, sonst kleiner
+    // nie breiter als der Untertitel-Kasten selbst (Ränder der App bleiben frei)
+    const mx=Math.min(bu?820:880,s.clientWidth>200?s.clientWidth-24:9999);if(br>mx)s.style.fontSize=Math.floor(gr*mx/br)+'px';
+    const a=ease((t-g[0].s)/.15);s.style.opacity=a;s.style.transform=`translateY(${(1-a)*10}px)`}}
+};
+</script></body></html>
