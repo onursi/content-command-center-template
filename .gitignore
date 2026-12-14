@@ -10,10 +10,12 @@ AUSLOESER-AUS
 # Eigene Inhalte und Einstellungen (bleiben lokal)
 data.json
 state.json
+impulse.json
 config.json
 arbeit/
 !demo/data.json
 !demo/state.json
+!demo/impulse.json
 
 # Zugangsdaten (dürfen hier nie liegen)
 .env

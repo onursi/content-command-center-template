@@ -1,0 +1,61 @@
+{
+ "impulse": [
+  {
+   "id": "p1",
+   "name": "Kameravergleich",
+   "beschreibung": "Welche Handykamera reicht für Shorts?",
+   "gruppen": [
+    "Licht"
+   ],
+   "zeit": "2026-10-24T09:00:00",
+   "geaendert": "2026-10-24T09:20:00",
+   "archiviert": false
+  }
+ ],
+ "eintraege": [
+  {
+   "id": "e4",
+   "impuls_id": null,
+   "art": "notiz",
+   "url": "",
+   "titel": "",
+   "text": "Noch unsortiert: Idee für eine Serie über kleine Studio-Tricks.",
+   "gruppe": "",
+   "von": "du",
+   "zeit": "2026-10-24T09:20:00"
+  },
+  {
+   "id": "e3",
+   "impuls_id": "p1",
+   "art": "link",
+   "url": "https://de.wikipedia.org/wiki/Dreipunktbeleuchtung",
+   "titel": "Dreipunktbeleuchtung – Wikipedia",
+   "text": "Für den Aufbau im Video",
+   "gruppe": "Licht",
+   "von": "du",
+   "zeit": "2026-10-24T09:10:00"
+  },
+  {
+   "id": "e2",
+   "impuls_id": "p1",
+   "art": "notiz",
+   "url": "",
+   "titel": "",
+   "text": "Fensterlicht von vorne schlägt jede teure Lampe.",
+   "gruppe": "Licht",
+   "von": "du",
+   "zeit": "2026-10-24T09:05:00"
+  },
+  {
+   "id": "e1",
+   "impuls_id": "p1",
+   "art": "notiz",
+   "url": "",
+   "titel": "",
+   "text": "Erster Eindruck\nDie Hauptkamera ist fast immer besser als die Frontkamera, auch beim Sprechen in die Kamera.",
+   "gruppe": "",
+   "von": "du",
+   "zeit": "2026-10-24T09:00:00"
+  }
+ ]
+}

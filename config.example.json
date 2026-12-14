@@ -10,7 +10,8 @@
   },
   "daten": {
     "inhalte": "data.json",
-    "stand": "state.json"
+    "stand": "state.json",
+    "impulse": "impulse.json"
   },
   "medien": {
     "media_packages": "demo/media",
@@ -18,6 +19,10 @@
     "media_uploads": "arbeit/uploads",
     "media_auto": "arbeit/schnitt"
   },
+  "marken": [
+    { "id": "kanal-a", "name": "Kanal A", "farbe": "#FF7A1A" },
+    { "id": "kanal-b", "name": "Kanal B", "farbe": "#3BA7FF" }
+  ],
   "kanaele": {
     "youtube_kanal": "Dein YouTube-Kanalname",
     "tiktok_konto": "@dein_tiktok_konto"

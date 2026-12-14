@@ -83,6 +83,24 @@ def storyboard(ziel):
     img.save(ziel, quality=86)
 
 
+# Ein Beispiel-Impuls: Gedankenwolken und Links, eine Gruppe
+IMPULSE = {"impulse": [
+    {"id": "p1", "name": "Kameravergleich", "beschreibung": "Welche Handykamera reicht für Shorts?",
+     "gruppen": ["Licht"], "zeit": "2026-10-24T09:00:00", "geaendert": "2026-10-24T09:20:00", "archiviert": False}],
+ "eintraege": [
+    {"id": "e1", "impuls_id": "p1", "art": "notiz", "url": "", "titel": "",
+     "text": "Erster Eindruck\nDie Hauptkamera ist fast immer besser als die Frontkamera, auch beim Sprechen in die Kamera.",
+     "gruppe": "", "von": "du", "zeit": "2026-10-24T09:00:00"},
+    {"id": "e2", "impuls_id": "p1", "art": "notiz", "url": "", "titel": "",
+     "text": "Fensterlicht von vorne schlägt jede teure Lampe.", "gruppe": "Licht", "von": "du", "zeit": "2026-10-24T09:05:00"},
+    {"id": "e3", "impuls_id": "p1", "art": "link", "url": "https://de.wikipedia.org/wiki/Dreipunktbeleuchtung",
+     "titel": "Dreipunktbeleuchtung – Wikipedia", "text": "Für den Aufbau im Video", "gruppe": "Licht", "von": "du",
+     "zeit": "2026-10-24T09:10:00"},
+    {"id": "e4", "impuls_id": None, "art": "notiz", "url": "", "titel": "",
+     "text": "Noch unsortiert: Idee für eine Serie über kleine Studio-Tricks.", "gruppe": "", "von": "du",
+     "zeit": "2026-10-24T09:20:00"}]}
+
+
 def main():
     MEDIA.mkdir(exist_ok=True)
     for vid, titel, marke in VIDEOS:
@@ -103,18 +121,11 @@ def main():
     for (vid, titel, _), stufe, take, dauer in zip(VIDEOS, ["live", "bereit", "schnitt"], ["Take 2", "Take 1", "Upload"], ["24 s", "31 s", "19 s"]):
         t = texte(vid.split("-")[1]); t[2]["text"] = titel
         items.append({"id": vid, "titel": titel, "untertitel": "Ausgedachtes Beispielvideo", "take": take,
-                      "stage": stufe, "datum": "2026-10-20", "dauer": dauer,
+                      "stage": stufe, "datum": "2026-10-20", "dauer": dauer, "marke": "kanal-b" if stufe == "schnitt" else "kanal-a",
                       "bild": f"media_packages/{vid}.jpg", "video": f"media_packages/{vid}.mp4", "texte": t})
     items.append({"id": "roh-kaffee", "titel": "Dein Kaffee wird kalt", "untertitel": "Wird automatisch geschnitten",
-                  "take": "Upload", "stage": "aufgenommen", "datum": "2026-10-22",
+                  "take": "Upload", "stage": "aufgenommen", "datum": "2026-10-22", "marke": "kanal-a",
                   "bild": "media_packages/roh-kaffee.jpg", "roh": "media_packages/roh-kaffee_rohschnitt.mp4", "texte": []})
-    items.append({"id": "skript-wochenplan", "titel": "Wochenplan in 60 Sekunden", "untertitel": "Skript, noch nicht aufgenommen",
-                  "take": "Skript", "stage": "skript", "datum": "2026-10-23", "dauer": "ca. 45 s",
-                  "texte": [{"name": "Teleprompter-Sprechtext", "prompter": True,
-                             "text": "Sonntagabend, zehn Minuten. Ich sage meinem Agenten, was diese Woche wichtig ist. "
-                                     "Er baut daraus einen Plan und erinnert mich nur, wenn etwas fällig ist. "
-                                     "Kein Abo-Tool, nur ein Board auf meinem Rechner."},
-                            {"name": "Regie- & Aufnahme-Hinweise", "text": "Hochformat, Blick in die Kamera, ein Anlauf reicht."}]})
     (HIER / "data.json").write_text(json.dumps({"stand": "demo", "items": items}, ensure_ascii=False, indent=1), encoding="utf-8")
 
     stand = {"items": {
@@ -133,10 +144,20 @@ def main():
                                              "storyboard": "media_packages/roh-kaffee_storyboard.jpg"},
                                 "verlauf": [{"zeit": "2026-10-23T09:20:00", "agent": "Roh-Schnitt + Storyboard vorgelegt"}]}},
     }, "ideen": [
-        {"id": "1", "text": "Vorher/Nachher: ein Tag ohne und mit Agent", "quelle": "Demo", "zeit": "2026-10-20T08:00:00"},
-        {"id": "2", "text": "Die drei Fehler, die ich beim ersten MCP gemacht habe", "quelle": "Demo", "zeit": "2026-10-21T20:15:00"},
+        {"id": "1", "text": "Vorher/Nachher: ein Tag ohne und mit Agent", "quelle": "Demo", "stufe": "idee",
+         "marke": "kanal-a", "zeit": "2026-10-20T08:00:00"},
+        {"id": "2", "text": "Die drei Fehler, die ich beim ersten MCP gemacht habe\n\nHook: Mein erster MCP hat drei Tage gekostet.\n"
+                            "Text: Fehler eins, zwei, drei, jeweils mit der Lösung.\nEnde: Welcher war deiner?",
+         "quelle": "Demo", "stufe": "entwurf", "marke": "kanal-b", "zeit": "2026-10-21T20:15:00"},
+        {"id": "3", "titel": "Wochenplan in 60 Sekunden", "als_skript": True, "admin_freigabe": True, "marke": "kanal-a",
+         "text": "Sonntagabend, zehn Minuten. Ich sage meinem Agenten, was diese Woche wichtig ist. "
+                 "Er baut daraus einen Plan und erinnert mich nur, wenn etwas fällig ist. "
+                 "Kein Abo-Tool, nur ein Board auf meinem Rechner.",
+         "quelle": "Demo", "zeit": "2026-10-23T10:00:00"},
     ]}
     (HIER / "state.json").write_text(json.dumps(stand, ensure_ascii=False, indent=1), encoding="utf-8")
+    IMPULSE["eintraege"].sort(key=lambda e: e["zeit"], reverse=True)   # neueste zuerst, wie impulse.py speichert
+    (HIER / "impulse.json").write_text(json.dumps(IMPULSE, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Demodaten erzeugt:", ", ".join(p.name for p in sorted(MEDIA.iterdir())))
 
 

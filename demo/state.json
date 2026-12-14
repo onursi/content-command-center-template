@@ -64,13 +64,27 @@
    "id": "1",
    "text": "Vorher/Nachher: ein Tag ohne und mit Agent",
    "quelle": "Demo",
+   "stufe": "idee",
+   "marke": "kanal-a",
    "zeit": "2026-10-20T08:00:00"
   },
   {
    "id": "2",
-   "text": "Die drei Fehler, die ich beim ersten MCP gemacht habe",
+   "text": "Die drei Fehler, die ich beim ersten MCP gemacht habe\n\nHook: Mein erster MCP hat drei Tage gekostet.\nText: Fehler eins, zwei, drei, jeweils mit der Lösung.\nEnde: Welcher war deiner?",
    "quelle": "Demo",
+   "stufe": "entwurf",
+   "marke": "kanal-b",
    "zeit": "2026-10-21T20:15:00"
+  },
+  {
+   "id": "3",
+   "titel": "Wochenplan in 60 Sekunden",
+   "als_skript": true,
+   "admin_freigabe": true,
+   "marke": "kanal-a",
+   "text": "Sonntagabend, zehn Minuten. Ich sage meinem Agenten, was diese Woche wichtig ist. Er baut daraus einen Plan und erinnert mich nur, wenn etwas fällig ist. Kein Abo-Tool, nur ein Board auf meinem Rechner.",
+   "quelle": "Demo",
+   "zeit": "2026-10-23T10:00:00"
   }
  ]
 }

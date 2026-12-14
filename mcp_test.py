@@ -1,7 +1,7 @@
 """End-to-end-Test des Kommandozentrale-MCP über stdio (so startet ihn auch Claude Code).
 
 Voraussetzung: der Server läuft (python server.py). Aufruf: python mcp_test.py
-Der Test ändert nur den Demo-Eintrag „skript-wochenplan“ und setzt alles wieder zurück.
+Der Test ändert nur den Demo-Eintrag „schnitt-thumbnail“ und setzt alles wieder zurück.
 """
 import asyncio
 import json
@@ -13,7 +13,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 HIER = Path(__file__).resolve().parent
-TEST_ID = "skript-wochenplan"
+TEST_ID = "schnitt-thumbnail"
 
 
 async def main():
@@ -50,6 +50,13 @@ async def main():
             t = json.loads(await call("video_details", video_id=TEST_ID))["texte"][0]
             assert t["text"] == "MCP-TEST" and t["bearbeitet"]
             print(await call("text_zuruecksetzen", video_id=TEST_ID, textname=name))
+
+            imp = json.loads(await call("impulse_auflisten"))
+            print("IMPULSE:", [i["name"] for i in imp])
+            assert imp, "Demo-Impuls fehlt"
+            det = json.loads(await call("impuls_details", impuls_id=imp[0]["id"]))
+            print("IMPULS-EINTRÄGE:", len(det["eintraege"]))
+            assert det["eintraege"], "Impuls ohne Einträge"
 
             try:
                 await call("video_details", video_id="gibts-nicht")

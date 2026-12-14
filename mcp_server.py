@@ -1,6 +1,6 @@
 """Kommandozentrale-MCP: verbindet das Content Command Center (Standard-Port 8899) mit KI-Agenten.
 
-Lesen:   Board-Übersicht, Videos, Details mit Texten und Dateipfaden, fällige Uploads.
+Lesen:   Board-Übersicht, Videos, Details mit Texten und Dateipfaden, fällige Uploads, Ideen, Impulse.
 Schreiben (über den laufenden Server, Eintrag für Eintrag zusammengeführt):
          Stufe, gepostet-Häkchen, Termine, Texte, Ideen, verwerfen/zurückholen.
 Hochladen macht der Agent selbst (Claude in Chrome); dieser Server lädt nichts hoch.
@@ -227,6 +227,28 @@ def ideen_auflisten() -> list[dict]:
     return list(reversed(stand["ideen"]))
 
 
+@mcp.tool(annotations=LESEN)
+def impulse_auflisten() -> list[dict]:
+    """Alle Impulse (Themen-Mappen vor der Idee) mit Name, Beschreibung, Gruppen und Zahl der Einträge."""
+    try:
+        d = _get("api/impulse")
+    except OSError as e:
+        raise RuntimeError(f"Command Center läuft nicht ({BASE}). Bitte 'python server.py' starten.") from e
+    return [{"id": x["id"], "name": x["name"], "beschreibung": x.get("beschreibung", ""), "gruppen": x.get("gruppen", []),
+             "eintraege": len(x.get("eintraege", [])), "archiviert": bool(x.get("archiviert"))} for x in d.get("impulse", [])]
+
+
+@mcp.tool(annotations=LESEN)
+def impuls_details(impuls_id: str) -> dict:
+    """Ein Impuls mit allen Gedankenwolken und Links (Text, Adresse, Gruppe), neueste zuerst."""
+    d = _get("api/impulse")
+    x = next((i for i in d.get("impulse", []) if i["id"] == impuls_id), None)
+    if not x:
+        raise ValueError(f"Impuls {impuls_id} nicht gefunden")
+    return {"id": x["id"], "name": x["name"], "beschreibung": x.get("beschreibung", ""), "gruppen": x.get("gruppen", []),
+            "eintraege": [{k: e.get(k) for k in ("id", "art", "url", "titel", "text", "gruppe", "zeit")} for e in x.get("eintraege", [])]}
+
+
 # ---------------------------------------------------------------- Schreiben
 @mcp.tool(annotations=SCHREIBEN)
 def stufe_setzen(video_id: str, stufe: str) -> str:
@@ -334,8 +356,11 @@ def idee_hinzufuegen(text: str, quelle: str = "Agent") -> str:
     """Neue Video-Idee in den Ideen-Speicher legen."""
     _, stand = _laden()
     jetzt = datetime.now()
-    ideen = stand["ideen"] + [{"id": str(int(jetzt.timestamp() * 1000)), "text": text, "quelle": quelle, "zeit": jetzt.isoformat(timespec="seconds")}]
-    _post("api/ideen", {"ideen": ideen})
+    basis = max((int(str(i.get("id"))) for i in stand["ideen"] if str(i.get("id", "")).isdigit()), default=0)
+    neu = {"id": str(int(jetzt.timestamp() * 1000)), "text": text, "quelle": quelle, "stufe": "idee",
+           "zeit": jetzt.isoformat(timespec="seconds")}
+    # basis: Ideen, die die Oberfläche inzwischen angelegt hat, bleiben erhalten (Server führt zusammen)
+    _post("api/ideen", {"ideen": stand["ideen"] + [neu], "basis": basis})
     return "Idee gespeichert."
 
 

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de" class="dashboard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Content Command Center</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="videoblatt.css?v=10"><link rel="stylesheet" href="bereiche.css?v=2"><link rel="stylesheet" href="ideeblatt.css?v=22"><link rel="stylesheet" href="entwurf.css?v=9"><link rel="stylesheet" href="schnell.css?v=3"><link rel="stylesheet" href="impulse.css?v=3">
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* Helle Grundfarben: Silberweiß, Weiß, Graphit, Grau, Blau für kleine Punkte. */
+:root{
+  --grund:#F5F5F7; --flaeche:#FFFFFF; --text:#1C1C1E; --grau:#9A9A9A; --blau:#0066D6;
+  --linie:rgba(28,28,30,.08); --hover:rgba(28,28,30,.045); --aktiv:rgba(28,28,30,.07);
+  --leiste:248px; --leiste-zu:68px; --kopf:60px; --r:14px; --abstand:24px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Geist,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:var(--grund);color:var(--text);
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;word-spacing:normal}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:18px;height:18px;flex:none}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--grau);outline-offset:2px}
+
+/* ---------- Seitenleiste ---------- */
+.leiste{position:fixed;inset:0 auto 0 0;width:var(--leiste);background:var(--flaeche);border-right:1px solid var(--linie);
+  display:flex;flex-direction:column;padding:14px 12px;transition:width .22s ease;z-index:20;overflow:hidden}
+.marke{display:flex;align-items:center;gap:10px;height:36px;padding:0 6px;margin-bottom:18px;white-space:nowrap}
+.marke-punkt{width:28px;height:28px;border-radius:8px;background:var(--text);display:grid;place-items:center;flex:none}
+.marke-punkt i{width:8px;height:8px;border-radius:50%;background:var(--grau)}
+.marke b{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.marke b span{color:var(--grau);font-weight:500}
+.gruppe{font-size:11px;font-weight:500;color:var(--grau);text-transform:uppercase;letter-spacing:.06em;padding:0 10px;margin:14px 0 6px;white-space:nowrap}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;height:38px;padding:0 10px;border-radius:9px;white-space:nowrap;text-align:left;
+  color:rgba(28,28,30,.72);font-weight:500;transition:background .15s}
+.nav button:hover{background:var(--hover)}
+.nav button.an{background:var(--aktiv);color:var(--text)}
+.nav button.an svg{color:var(--text)}
+.nav .zahl{margin-left:auto;font-size:12px;color:var(--grau);font-weight:500}
+.unten{margin-top:auto;border-top:1px solid var(--linie);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.klapp{display:flex;align-items:center;gap:12px;height:38px;padding:0 10px;border-radius:9px;color:var(--grau);white-space:nowrap;font-weight:500}
+.klapp:hover{background:var(--hover);color:var(--text)}
+.klapp svg{transition:transform .22s}
+
+body.zu .leiste{width:var(--leiste-zu)}
+body.zu .leiste .txt, body.zu .leiste .zahl, body.zu .gruppe, body.zu .marke b{opacity:0;pointer-events:none}
+body.zu .gruppe{height:1px;margin:10px 8px;background:var(--linie);overflow:hidden}
+body.zu .klapp svg{transform:rotate(180deg)}
+.txt,.zahl,.marke b{transition:opacity .15s}
+
+/* ---------- Kopfzeile + Fläche ---------- */
+.rahmen{margin-left:var(--leiste);min-height:100%;display:flex;flex-direction:column;transition:margin-left .22s ease}
+body.zu .rahmen{margin-left:var(--leiste-zu)}
+.kopf{position:sticky;top:0;z-index:10;height:var(--kopf);display:flex;align-items:center;gap:12px;padding:0 var(--abstand);
+  background:rgba(245,245,247,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--linie)}
+.kopf h1{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
+.konto{position:relative;margin-left:auto}
+.konto-knopf{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:9px;background:var(--flaeche);border:1px solid var(--linie);font-weight:500}
+.konto-knopf:hover{background:#fff;border-color:rgba(28,28,30,.16)}
+.punkt{width:9px;height:9px;border-radius:50%;flex:none}
+.konto-menue{position:absolute;right:0;top:40px;width:240px;background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;
+  box-shadow:0 12px 32px rgba(28,28,30,.12);padding:6px;display:none}
+.konto-menue.offen{display:block}
+.konto-menue button{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:8px;text-align:left}
+.konto-menue button:hover{background:var(--hover)}
+.konto-menue button.an::after{content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--blau)}
+.suche{display:flex;align-items:center;gap:8px;height:34px;width:220px;padding:0 12px;border-radius:9px;background:var(--flaeche);border:1px solid var(--linie);color:var(--grau)}
+.neu{height:34px;padding:0 14px;border-radius:9px;background:var(--text);color:#fff;font-weight:600;display:flex;align-items:center;gap:6px}
+.neu svg{width:16px;height:16px}
+
+.flaeche{flex:1;padding:var(--abstand);width:100%}
+.titel{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.titel h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
+.titel p{margin:4px 0 0;color:var(--grau)}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);padding:18px 20px;min-height:132px;display:flex;flex-direction:column;gap:6px}
+.karte .etikett{font-size:12px;color:var(--grau);font-weight:500;display:flex;align-items:center;gap:6px}
+.karte h3{font-size:15px;font-weight:600;margin:0;letter-spacing:-.005em}
+.karte p{margin:0;color:rgba(28,28,30,.62)}
+.karte.leer{background:transparent;border-style:dashed;align-items:center;justify-content:center;color:var(--grau);text-align:center}
+.hinweis{margin-top:24px;font-size:12px;color:var(--grau)}
+/* echte Daten (nur lesend) */
+.kennzahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.kz{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);padding:16px 18px;text-align:left}
+.kz:hover{border-color:rgba(28,28,30,.16)}
+.kz small{display:block;color:var(--grau);font-weight:500;font-size:12px}
+.kz b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.abschnitt{font-size:13px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.abschnitt span{color:var(--grau);font-weight:500}
+.liste{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);overflow:hidden;margin-bottom:24px}
+.zeile{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--linie)}
+.zeile:first-child{border-top:0}
+.zeile .t{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zeile .m{color:var(--grau);font-size:12px;white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:1120px) and (min-width:768px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spalte{background:rgba(28,28,30,.035);border-radius:var(--r);padding:10px;min-width:0}
+.spalte h3{font-size:13px;font-weight:600;margin:4px 6px 10px;display:flex;justify-content:space-between}
+.spalte h3 span{color:var(--grau);font-weight:500}
+.vk{background:var(--flaeche);border:1px solid var(--linie);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.vk-oben{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.vk-info{min-width:0;flex:1}
+.vk img,.vk .ohne{width:40px;height:64px;border-radius:7px;object-fit:cover;flex:none;background:var(--grund)}
+.vk img.quer,.vk .ohne.quer{width:84px;height:47px;aspect-ratio:16/9}
+.vk img.quad,.vk .ohne.quad{width:54px;height:54px;aspect-ratio:1/1}
+.vk-fmt-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(28,28,30,.08);color:inherit;letter-spacing:.02em}
+.vk .t{font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vk .m{color:var(--grau);font-size:12px;margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mehr-knopf{width:100%;padding:8px;color:var(--grau);font-weight:500;border-radius:8px}
+.mehr-knopf:hover{background:var(--hover);color:var(--text)}
+
+/* ---------- Handy ---------- */
+.tabbar,.blatt,.blatt-weg{display:none}
+@media (max-width:767px){
+  :root{--abstand:16px}
+  .leiste{display:none}
+  .rahmen,body.zu .rahmen{margin-left:0;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .suche{display:none}
+  .neu .txt{display:none}
+  .neu{width:34px;padding:0;justify-content:center}
+  .konto-knopf .txt{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .titel h2{font-size:22px}
+  .raster{grid-template-columns:1fr}
+  .kennzahlen{grid-template-columns:1fr 1fr;gap:10px}
+  .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--abstand));padding:0 var(--abstand)}
+  .spalte{flex:0 0 84%;scroll-snap-align:start}
+  .tabbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--linie);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font-size:11px;font-weight:500;color:var(--grau)}
+  .tabbar button svg{width:22px;height:22px}
+  .tabbar button.an{color:var(--text)}
+  .blatt-weg{position:fixed;inset:0;background:rgba(28,28,30,.24);z-index:40}
+  .blatt{position:fixed;inset:auto 0 0 0;z-index:41;background:var(--flaeche);border-radius:18px 18px 0 0;padding:8px 12px calc(16px + env(safe-area-inset-bottom));
+    transform:translateY(100%);transition:transform .25s ease}
+  .blatt.offen{transform:none}
+  .blatt.offen, .blatt-weg.offen{display:block}
+  .blatt .griff{width:36px;height:5px;border-radius:3px;background:var(--linie);margin:4px auto 10px}
+  .blatt .nav button{height:46px;font-size:15px}
+}
+
+/* ================= Look 2: Weiß, Anthrazit, Orange, abgerundet, etwas Liquid Glass ================= */
+:root{--grund:#F2F2F5; --text:#1C1C1E; --anthrazit:#2C2C2E; --orange:#FF7A1A; --orange-hell:rgba(255,122,26,.12);
+  --glas:rgba(255,255,255,.62); --glas-rand:rgba(255,255,255,.75); --schatten:0 1px 2px rgba(28,28,30,.04),0 8px 24px rgba(28,28,30,.06);
+  --r:20px; --leiste:252px; --leiste-zu:76px}
+body{background:
+  radial-gradient(900px 600px at 85% -10%, rgba(255,122,26,.10), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(255,122,26,.06), transparent 60%),
+  linear-gradient(180deg,#F7F7F9 0%,#EEEEF1 100%) fixed}
+.leiste{margin:12px;inset:0 auto 0 0;height:calc(100% - 24px);border-radius:24px;background:var(--glas);border:1px solid var(--glas-rand);
+  backdrop-filter:saturate(1.6) blur(24px);-webkit-backdrop-filter:saturate(1.6) blur(24px);box-shadow:var(--schatten)}
+.rahmen{margin-left:calc(var(--leiste) + 12px)} body.zu .rahmen{margin-left:calc(var(--leiste-zu) + 12px)}
+.marke-punkt{background:var(--anthrazit);border-radius:10px} .marke-punkt i{background:var(--orange)}
+.nav button{border-radius:12px;height:40px}
+.nav button.an{background:var(--anthrazit);color:#fff;box-shadow:0 4px 14px rgba(28,28,30,.18)}
+.nav button.an svg{color:var(--orange)}
+.nav button.an .zahl{color:rgba(255,255,255,.6)}
+.klapp{border-radius:12px}
+.kopf{background:rgba(244,244,247,.84);border-bottom:1px solid rgba(28,28,30,.05);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);height:72px}
+.kopf h1{font-size:13px;color:var(--grau);font-weight:500}
+.konto-knopf,.suche{background:var(--glas);border:1px solid var(--glas-rand);border-radius:999px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--schatten)}
+.konto-menue{border-radius:18px;background:rgba(255,255,255,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--glas-rand)}
+.konto-menue button{border-radius:10px}
+.konto-menue button.an::after{background:var(--orange)}
+.neu{background:var(--orange);border-radius:999px;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+.neu:hover{background:#F06C0C}
+.titel h2{font-size:30px}
+.karte,.kz,.liste{background:rgba(255,255,255,.82);border:1px solid var(--glas-rand);border-radius:var(--r);box-shadow:var(--schatten)}
+.karte.leer{background:transparent;box-shadow:none;border:1.5px dashed rgba(28,28,30,.12)}
+.kz{padding:18px 20px;transition:transform .15s, box-shadow .15s}
+.kz:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(28,28,30,.04),0 14px 30px rgba(28,28,30,.08)}
+.kz.akzent{background:var(--anthrazit);color:#fff;border-color:var(--anthrazit)} .kz.akzent small{color:rgba(255,255,255,.6)} .kz.akzent b{color:var(--orange)}
+.zeile{padding:13px 18px}
+.spalte{background:rgba(255,255,255,.45);border:1px solid var(--glas-rand);border-radius:22px;padding:12px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.spalte h3 span{background:rgba(28,28,30,.06);border-radius:999px;padding:0 8px;font-size:12px}
+.vk{border-radius:14px;border:1px solid rgba(28,28,30,.05);box-shadow:0 1px 2px rgba(28,28,30,.04)}
+.vk img,.vk .ohne{border-radius:9px}
+.etikett-o{display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:#C2560A;background:var(--orange-hell);border-radius:999px;padding:1px 8px}
+.etikett-g{display:inline-flex;align-items:center;font-size:11px;font-weight:500;color:rgba(28,28,30,.6);background:rgba(28,28,30,.06);border-radius:999px;padding:1px 8px}
+.ik{background:var(--flaeche);border:1px solid rgba(28,28,30,.05);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(28,28,30,.04)}
+.ik .t{font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ik .v{color:rgba(28,28,30,.6);font-size:12.5px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ik .m{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--grau);font-size:12px}
+/* Kalender */
+.kal-kopf{display:flex;align-items:center;gap:8px}
+.rund{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--glas);border:1px solid var(--glas-rand);box-shadow:var(--schatten)}
+.rund:hover{background:#fff}
+.heute-knopf{height:36px;padding:0 14px;border-radius:999px;background:var(--glas);border:1px solid var(--glas-rand);box-shadow:var(--schatten);font-weight:500}
+.monat{background:rgba(255,255,255,.82);border:1px solid var(--glas-rand);border-radius:var(--r);box-shadow:var(--schatten);overflow:hidden}
+.wt{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;color:var(--grau);font-weight:500;border-bottom:1px solid var(--linie)}
+.wt span{padding:10px 12px}
+.tage{display:grid;grid-template-columns:repeat(7,1fr)}
+.tag{min-height:118px;padding:8px;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);min-width:0}
+.tag:nth-child(7n){border-right:0}
+.tag.fremd{background:rgba(28,28,30,.02)} .tag.fremd .nr{color:rgba(28,28,30,.25)}
+.tag .nr{font-size:12px;font-weight:600;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;margin-bottom:4px}
+.tag.heute .nr{background:var(--orange);color:#fff}
+.ev{font-size:11.5px;line-height:1.3;padding:3px 7px;border-radius:7px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.live{background:rgba(28,28,30,.06);color:rgba(28,28,30,.75)}
+.ev.plan{background:var(--orange-hell);color:#B4500A;font-weight:500}
+.ev.idee{background:transparent;border:1px dashed rgba(28,28,30,.18);color:rgba(28,28,30,.6)}
+.ev-mehr{font-size:11px;color:var(--grau);padding-left:7px}
+.legende{display:flex;gap:14px;margin-top:12px;font-size:12px;color:var(--grau)} .legende i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.wochenliste .zeile .t{white-space:normal}
+@media (max-width:767px){
+  .leiste{display:none}
+  .rahmen,body.zu .rahmen{margin-left:0}
+  .kopf{height:60px;position:sticky;background:rgba(242,242,245,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .kopf h1{font-size:15px;color:var(--text);font-weight:600}
+  .tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;border:1px solid var(--glas-rand);background:rgba(255,255,255,.7);
+    backdrop-filter:saturate(1.6) blur(24px);-webkit-backdrop-filter:saturate(1.6) blur(24px);box-shadow:0 10px 30px rgba(28,28,30,.12);padding:6px}
+  .tabbar button.an{color:var(--orange)}
+  .rahmen,body.zu .rahmen{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .blatt{border-radius:26px 26px 0 0;background:rgba(255,255,255,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+  .monat-gitter{display:none}
+  .titel h2{font-size:24px}
+}
+@media (min-width:768px){ .nur-handy{display:none} }
+
+/* Kette (Ideen) */
+.kette{display:flex;flex-direction:column;max-width:1280px}
+.knoten{position:relative;display:block;background:rgba(255,255,255,.72);border:1px solid var(--glas-rand);border-radius:24px;box-shadow:var(--schatten);
+  backdrop-filter:saturate(1.5) blur(20px);-webkit-backdrop-filter:saturate(1.5) blur(20px);padding:18px 20px 20px;color:inherit;text-decoration:none}
+.knoten.klein{padding:14px 20px}
+.knoten.klein:hover{box-shadow:0 2px 4px rgba(28,28,30,.04),0 14px 30px rgba(28,28,30,.08)}
+.port{position:absolute;left:44px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--orange);z-index:2}
+.port.oben{top:-8px} .port.unten{bottom:-8px}
+.kette > .knoten:first-child .port.oben, .kette > .knoten:last-child .port.unten{display:none}
+.knoten-kopf{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.knoten.klein .knoten-kopf{margin:0}
+.knoten-nr{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--anthrazit);background:rgba(28,28,30,.06);border-radius:999px;padding:3px 10px}
+.knoten-kopf b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.knoten-erkl{color:var(--grau)}
+.knoten-inhalt{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.knoten-inhalt .ik{margin:0}
+.knoten-leer{color:var(--grau);margin:0}
+.draht{position:relative;height:56px;margin-left:50px;border-left:2px solid transparent;
+  background:linear-gradient(var(--orange),var(--orange)) 0 0/2px 100% no-repeat;background-image:repeating-linear-gradient(180deg,var(--orange) 0 6px,transparent 6px 11px);
+  background-size:2px 100%;animation:fliessen 1.2s linear infinite}
+@keyframes fliessen{to{background-position:0 -11px}}
+@media (prefers-reduced-motion:reduce){.draht{animation:none}}
+.draht-text{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--grau);white-space:nowrap}
+@media (max-width:767px){ .knoten-inhalt{grid-template-columns:1fr} .knoten{padding:16px} .port{left:30px} .draht{margin-left:36px} }
+.marke-zeichen{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 6px rgba(255,122,26,.25))}
+.marke b{font-size:16px;font-weight:700;letter-spacing:-.02em;color:#1C1C1E}
+.marke b span{color:#1C1C1E;font-weight:700}
+body.zu .marke{padding:0;justify-content:center}
+</style>
+<link rel="stylesheet" href="glas/looks.css?v=12">
+<link rel="stylesheet" href="dashboard-farben.css">
+<script src="token.js"></script>
+<script src="farbwelten.js"></script>
+</head>
+<body>
+
+<aside class="leiste" aria-label="Seitenleiste">
+  <div class="marke"><img class="marke-zeichen" src="logo.svg" alt="" width="30" height="30"><b>Command<span> Center</span></b></div>
+  <nav class="nav" id="navOben"></nav>
+
+  <div class="unten">
+    <nav class="nav" id="navEinst"></nav>
+    <button class="klapp" id="klapp" aria-label="Seitenleiste einklappen" title="Seitenleiste ein- oder ausklappen ( [ )">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      <span class="txt">Einklappen</span>
+    </button>
+  </div>
+</aside>
+
+<div class="rahmen">
+  <header class="kopf">
+    <h1 id="kopfTitel">Start</h1>
+    <div class="konto">
+      <button class="konto-knopf" id="kontoKnopf" aria-haspopup="menu" aria-expanded="false"><span class="punkt" id="kontoPunkt"></span><span class="txt" id="kontoName"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px;color:var(--grau)"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="konto-menue" id="kontoMenue" role="menu"></div>
+    </div>
+    <div class="suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Suchen</span></div>
+    <button class="neu" aria-label="Neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="txt">Neu</span></button>
+  </header>
+  <main class="flaeche" id="flaeche"></main>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
+<div class="blatt-weg" id="blattWeg"></div>
+<div class="blatt" id="blatt" role="dialog" aria-label="Weitere Bereiche"><div class="griff"></div><nav class="nav" id="navBlatt"></nav></div>
+
+<script src="videoblatt.js?v=15"></script><script src="bereiche.js?v=2"></script><script src="impulse.js?v=4"></script><script src="kern.js?v=5"></script><script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="animationen.js?v=10"></script><script src="ideeblatt.js?v=26"></script><script src="entwurf.js?v=16"></script><script src="schnell.js?v=7"></script>
+</body>
+</html>

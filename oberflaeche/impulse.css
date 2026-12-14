@@ -1,0 +1,83 @@
+/* Impulse (2026-12-13): Themen-Mappen vor der Idee. Hell, matt, Glas wie die übrigen nativen Bereiche. */
+.imp{display:flex;flex-direction:column;gap:14px}
+.imp-kette{font-size:13px;color:#6E6E73;letter-spacing:.01em}
+.imp-kette i{font-style:normal;color:var(--grau);margin:0 4px}
+.imp-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.imp-kachel{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;min-height:112px;cursor:pointer;font:inherit;color:inherit;border:1px solid var(--linie);transition:transform .15s ease,box-shadow .15s ease}
+.imp-kachel:hover{transform:translateY(-1px)}
+.imp-kachel b{font-size:16px}
+.imp-kachel small{color:#6E6E73;font-size:13px;line-height:1.35}
+.imp-kachel-vorschau{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;width:100%}
+.imp-kachel-vorschau li{font-size:13px;color:#3A3A3C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:10px;position:relative}
+.imp-kachel-vorschau li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:var(--grau,#8E8E93)}
+.imp-kachel-zahl{margin-top:auto;font-size:12px;color:#6E6E73}
+.imp-kachel-zeit{font-size:11px;color:var(--grau)}
+.imp-unsortiert{border-style:dashed}
+.imp-archiv summary{cursor:pointer;color:#6E6E73;font-size:13px;margin:6px 2px 10px}
+.imp-zurueck{display:flex;align-items:center;gap:10px}
+.imp-kopfkarte{display:flex;flex-direction:column;gap:8px;padding:16px}
+.imp-name{font:inherit;font-size:22px;font-weight:650;border:0;background:transparent;color:inherit;padding:2px 0}
+.imp-beschr{font:inherit;font-size:14px;border:0;background:transparent;color:#6E6E73;padding:2px 0}
+.imp-name:focus,.imp-beschr:focus{outline:none;border-bottom:1px solid var(--linie)}
+.imp-aktionen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.imp-platz{flex:1}
+.imp-rat{margin-top:6px;border-top:1px solid var(--linie);padding-top:10px}
+.imp-rat summary{cursor:pointer;font-size:13px;font-weight:600}
+.imp-rat pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.5;margin:8px 0 0}
+.imp-einwurf{display:flex;gap:10px;align-items:flex-end;padding:10px 10px 10px 16px}
+.imp-einwurf textarea{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:15px;color:inherit;resize:vertical;min-height:44px}
+.imp-einwurf textarea:focus{outline:none}
+.imp-einwurf select,.imp-gwahl{font:inherit;font-size:12px;border:1px solid var(--linie);border-radius:10px;background:rgba(255,255,255,.7);padding:4px 6px;color:inherit;max-width:150px}
+.imp-gruppen{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.imp-gruppe{background:rgba(255,255,255,.45);border:1px solid var(--linie);border-radius:var(--r,20px);padding:10px;display:flex;flex-direction:column;gap:8px;transition:background .15s ease,border-color .15s ease}
+.imp-gruppe.ohne{background:rgba(255,255,255,.3)}
+.imp-gruppe.drueber{border-color:var(--text);background:rgba(255,255,255,.75)}
+.imp-gruppe header{display:flex;align-items:center;gap:8px;padding:2px 4px}
+.imp-gruppe header b{font-size:14px}
+.imp-gruppe-inhalt{display:flex;flex-direction:column;gap:8px;min-height:40px}
+.imp-leer{color:var(--grau);font-size:13px;text-align:center;margin:10px 0}
+.imp-gruppe-neu{align-items:center;justify-content:center;border-style:dashed;min-height:70px;background:transparent}
+.imp-gneu-knopf{border:0;background:transparent;font:inherit;color:#6E6E73;cursor:pointer;padding:16px;width:100%}
+.imp-gneu{display:flex;gap:8px;width:100%}
+.imp-gneu input{flex:1;min-width:0;font:inherit;border:1px solid var(--linie);border-radius:10px;padding:6px 10px;background:#fff}
+.imp-karte{background:var(--flaeche,#fff);border:1px solid var(--linie);border-radius:14px;padding:10px 12px;display:flex;gap:10px;box-shadow:0 1px 2px rgba(28,28,30,.04)}
+.imp-karte[draggable=true]{cursor:grab}
+.imp-karte.zieht{opacity:.45}
+.imp-wolke{flex-direction:column;border-radius:22px;background:#FBFBFD}
+.imp-wolke-titel{font-size:15px;line-height:1.35;font-weight:650;cursor:pointer;overflow-wrap:anywhere}
+.imp-wolke-text{white-space:pre-wrap;font-size:14px;line-height:1.45;cursor:text;color:#3A3A3C}
+.imp-wolke-text.zu{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.imp-mehr{align-self:flex-start;border:0;background:transparent;font:inherit;font-size:12px;color:#6E6E73;cursor:pointer;padding:0}
+.imp-mehr:hover{color:inherit}
+.imp-rumpf{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.imp-kopf{display:flex;align-items:center;gap:6px;font-size:12px}
+.imp-domain{color:#6E6E73;font-size:12px}
+.imp-titel{font-size:14px;line-height:1.35;margin:0;color:inherit;text-decoration:none;font-weight:550;overflow-wrap:anywhere}
+a.imp-titel:hover{text-decoration:underline}
+.imp-notiz{margin:0;font-size:13px;color:#3A3A3C;white-space:pre-wrap;cursor:pointer}
+.imp-notiz-plus{align-self:flex-start;border:0;background:transparent;color:var(--grau);font:inherit;font-size:12px;cursor:pointer;padding:0}
+.imp-bild{flex:0 0 64px;height:92px;border-radius:10px;overflow:hidden;background:rgba(28,28,30,.06);display:flex;align-items:center;justify-content:center;font-size:11px;color:#6E6E73;text-decoration:none}
+.imp-bild img{width:100%;height:100%;object-fit:cover}
+.imp-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--grau)}
+.imp-etikett{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(28,28,30,.06);color:#3A3A3C}
+.imp-etikett.agent{background:#EEF3FF;color:#2B4C9B}
+.imp-fuss{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:2px}
+.imp-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;align-items:start}
+.imp-untertitel h3{margin:0;color:#fff;font-size:22px}
+.imp-untertitel p{margin:4px 0 0;color:rgba(255,255,255,.72);font-size:13px}
+.ideen-impulse{align-self:center;margin-top:4px}
+@media (max-width:700px){
+  .imp-gruppen,.imp-liste{grid-template-columns:1fr}
+  .imp-einwurf{flex-wrap:wrap}
+  .imp-einwurf textarea{flex-basis:100%}
+  .imp-name{font-size:19px}
+}
+
+/* Bearbeiten direkt in der Karte (2026-12-13) */
+.imp-wolke-text{cursor:pointer}
+.imp-wolke-titel:hover,.imp-wolke-text:hover,.imp-notiz:hover{background:rgba(0,0,0,.035);border-radius:6px}
+.imp-karte.bearbeiten{outline:2px solid rgba(0,0,0,.12)}
+.imp-editor{display:flex;flex-direction:column;gap:8px}
+.imp-editor textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.45;padding:10px 12px;border:1px solid rgba(0,0,0,.15);border-radius:10px;resize:vertical;min-height:90px;background:#fff;color:#1C1C1E}
+.imp-editor textarea:focus{outline:none;border-color:rgba(0,0,0,.35)}
+.imp-editor-knoepfe{display:flex;gap:8px;justify-content:flex-end}

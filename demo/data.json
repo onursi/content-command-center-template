@@ -32,7 +32,8 @@
      "name": "YouTube-Tags",
      "text": "ki, produktivität, ki, demo"
     }
-   ]
+   ],
+   "marke": "kanal-a"
   },
   {
    "id": "bereit-downloads",
@@ -65,7 +66,8 @@
      "name": "YouTube-Tags",
      "text": "ki, produktivität, downloads, demo"
     }
-   ]
+   ],
+   "marke": "kanal-a"
   },
   {
    "id": "schnitt-thumbnail",
@@ -98,7 +100,8 @@
      "name": "YouTube-Tags",
      "text": "ki, produktivität, thumbnail, demo"
     }
-   ]
+   ],
+   "marke": "kanal-b"
   },
   {
    "id": "roh-kaffee",
@@ -109,27 +112,8 @@
    "datum": "2026-10-22",
    "bild": "media_packages/roh-kaffee.jpg",
    "roh": "media_packages/roh-kaffee_rohschnitt.mp4",
-   "texte": []
-  },
-  {
-   "id": "skript-wochenplan",
-   "titel": "Wochenplan in 60 Sekunden",
-   "untertitel": "Skript, noch nicht aufgenommen",
-   "take": "Skript",
-   "stage": "skript",
-   "datum": "2026-10-23",
-   "dauer": "ca. 45 s",
-   "texte": [
-    {
-     "name": "Teleprompter-Sprechtext",
-     "prompter": true,
-     "text": "Sonntagabend, zehn Minuten. Ich sage meinem Agenten, was diese Woche wichtig ist. Er baut daraus einen Plan und erinnert mich nur, wenn etwas fällig ist. Kein Abo-Tool, nur ein Board auf meinem Rechner."
-    },
-    {
-     "name": "Regie- & Aufnahme-Hinweise",
-     "text": "Hochformat, Blick in die Kamera, ein Anlauf reicht."
-    }
-   ]
+   "texte": [],
+   "marke": "kanal-a"
   }
  ]
 }

@@ -1,12 +1,12 @@
 # Content Command Center
 
 > **English summary:** A self-hosted content pipeline for short-form creators (TikTok, YouTube Shorts) instead of a paid scheduling tool.
-> A local board (Python standard library + one HTML file) tracks every video from script to live. An MCP server lets Claude Code
+> A local board (Python standard library + plain HTML/JS, no build step) tracks every topic from first impulse and idea to live video. An MCP server lets Claude Code
 > (or any MCP client) read and update the board. A small trigger watches the board without using any AI tokens and only starts
 > `claude -p` when there is real work: a scheduled upload is due, or a raw recording waits to be edited. Edits go through two
 > approval checkpoints in the board. German UI and docs. Ships with fictional demo data.
 
-Eine eigene Content-Pipeline statt Abo-Tool: ein lokales Board, in dem jedes Video vom Skript bis „Live“ wandert,
+Eine eigene Content-Pipeline statt Abo-Tool: ein lokales Board, in dem jedes Thema vom ersten Impuls über Idee und Skript bis „Live“ wandert,
 und ein MCP-Server, über den Claude Code das Board lesen und bedienen kann. Agenten laufen nur, wenn es wirklich
 etwas zu tun gibt.
 
@@ -17,7 +17,8 @@ etwas zu tun gibt.
 ```mermaid
 flowchart TD
     subgraph P1["1 · Vorbereiten"]
-        S["📝 Skript<br/>Teleprompter"] --> R["🎥 Roh<br/>Aufnahme hochladen"]
+        I["💡 Impuls<br/>Gedanken und Links sammeln"] --> ID["🗂️ Idee → Entwurf → Skript"]
+        ID --> R["🎥 Roh<br/>Aufnahme hochladen"]
     end
     subgraph P2["2 · Schneiden mit zwei Freigaben"]
         A{{"🤖 Schnitt-Agent<br/>Roh-Schnitt"}} --> F1["✋ Freigabe 1<br/>Roh-Schnitt + Storyboard"]
@@ -50,23 +51,33 @@ flowchart TD
 
 | Bereich | Funktion |
 |---|---|
-| **Board** | Fünf Stufen (Skript → Roh → Schnitt → Bereit → Live), Karten mit Cover, Detailblatt, Handy-Ansicht mit Reitern, als Web-App installierbar |
-| **Skript** | Texte je Video (Caption, Titel, Beschreibung, Tags, Sprechtext), Teleprompter mit einstellbarer Schrift, 1-Klick-Kopieren, eigene Fassungen ohne das Original zu verlieren |
-| **Ideen** | Ideenspeicher mit Diktat (Web Speech API) |
+| **Start** | Was gerade ansteht: Zahlen je Stufe, laufende Schnitte, was auf dich wartet |
+| **Impulse** | Die Stufe vor der Idee: Themen-Mappen mit Gedankenwolken und Links, in Gruppen sortierbar. „Idee daraus“ macht aus der ganzen Mappe oder einer Gruppe eine Idee, „Aus Impuls neu holen“ zieht spätere Gedanken nach |
+| **Ideen** | Idee → Entwurf → Skript in einer Fläche, Ideenblatt mit Überschrift, Text, Notizen, Kanal und Freigabe |
+| **Videos** | Vier Spalten (Roh → Schnitt → Bereit → Live), Videoblatt mit Cover, Texten (Caption, Titel, Beschreibung, Tags), 1-Klick-Kopieren, Idee verknüpfen, Kanal |
+| **Kanäle** | Mehrere Kanäle aus `config.json` (`marken`), Filter „Alle Kanäle“ oben |
+| **Kalender** | Monatsansicht mit geplanten und geposteten Videos |
+| **Aussehen** | 30 Farbwelten und Animationen, am PC mit Seitenleiste, am Handy mit Leiste unten, als Web-App installierbar |
 | **Rohaufnahme** | Upload direkt aus dem Board (auch vom Handy, gestreamt, bis 8 GB), mehrere Anläufe pro Video |
 | **Schnitt-Agent** | Zwei Freigaben im Board: Roh-Schnitt + Storyboard, dann fertiges Video. Korrekturen als Text, der Agent setzt nur diese um |
 | **Planen** | Datum, Uhrzeit, Plattformen. Ein Termin ist das Ja zum Hochladen. Knopf „Jetzt posten“ |
 | **Upload-Agent** | Lädt fällige Videos hoch (Claude in Chrome oder Composio), prüft Kanal und Konto, hakt erst nach Sichtprüfung ab |
 | **Fehlerweg** | Sperre gegen Doppel-Uploads (45 Min.), Fehler rot auf der Karte, erneuter Versuch erst nach deinem Klick |
-| **MCP** | 22 Werkzeuge für Claude Code, z. B. `board_uebersicht`, `faellige_uploads`, `einplanen`, `schnitt_auftraege`, `video_vorlegen` |
+| **MCP** | 24 Werkzeuge für Claude Code, z. B. `board_uebersicht`, `impulse_auflisten`, `faellige_uploads`, `einplanen`, `schnitt_auftraege`, `video_vorlegen` |
 | **Agent-Auslöser** | Prüft ohne KI (0 Tokens), ob Arbeit da ist. Wird bei jeder Board-Änderung geweckt, sonst einmal pro Minute |
 
 <table><tr>
-<td><img src="docs/screenshots/02_freigabe_rohschnitt.png" alt="Freigabe Roh-Schnitt"></td>
-<td><img src="docs/screenshots/04_planen_texte.png" alt="Planen und Texte"></td>
+<td><img src="docs/screenshots/02_impulse.png" alt="Impulse"></td>
+<td><img src="docs/screenshots/05_videoblatt.png" alt="Videoblatt mit Freigabe"></td>
 </tr><tr>
-<td align="center">Freigabe 1: Roh-Schnitt und Storyboard</td>
-<td align="center">Planen, Texte kopieren</td>
+<td align="center">Impulse: sammeln, bevor es eine Idee wird</td>
+<td align="center">Videoblatt: Roh-Schnitt freigeben, Idee verknüpfen</td>
+</tr><tr>
+<td><img src="docs/screenshots/03_ideen.png" alt="Ideen"></td>
+<td><img src="docs/screenshots/06_handy.png" alt="Handy-Ansicht" width="260"></td>
+</tr><tr>
+<td align="center">Ideen: Idee → Entwurf → Skript</td>
+<td align="center">Am Handy</td>
 </tr></table>
 
 ## Warum ein Auslöser statt Zeitplan?
@@ -112,23 +123,24 @@ Der Agent richtet alles ein und fragt nach, was er wissen muss.
    ```bash
    python mcp_test.py
    ```
-   Endet mit `ALLES OK`. Der Test ändert nur den Demo-Eintrag „skript-wochenplan“ und setzt ihn zurück.
+   Endet mit `ALLES OK`. Der Test ändert nur den Demo-Eintrag „schnitt-thumbnail“ und setzt ihn zurück.
 7. **Agenten einschalten** (erst, wenn die Aufträge passen): Lies `geplante-aufgaben/upload.md` und `schnitt.md`,
    passe sie an deinen Ablauf an und setze in `config.json` `"agent": {"aktiv": true}`. Server neu starten.
    Der Upload-Agent (mit Chrome) bleibt zusätzlich aus, bis du bei `agent.arten.upload` `"aktiv": true` setzt.
 
 ### Eigene Videos eintragen
 
-Inhalte stehen in `data.json` (Liste `items`), dein Stand aus dem Board in `state.json`. Ein Eintrag:
+Inhalte stehen in `data.json` (Liste `items`), dein Stand aus dem Board in `state.json` (auch die Ideen), die Impulse in `impulse.json`. Ein Eintrag:
 
 ```json
-{ "id": "mein-video", "titel": "…", "untertitel": "…", "take": "Take 1", "stage": "skript",
+{ "id": "mein-video", "titel": "…", "untertitel": "…", "take": "Take 1", "stage": "aufgenommen", "marke": "kanal-a",
   "bild": "media_packages/cover.jpg", "video": "media_packages/fertig.mp4",
-  "texte": [{ "name": "TikTok-Caption", "text": "…" }, { "name": "Teleprompter-Sprechtext", "text": "…", "prompter": true }] }
+  "texte": [{ "name": "TikTok-Caption", "text": "…" }, { "name": "YouTube-Titel", "text": "…" }] }
 ```
 
 `media_packages/…` zeigt auf den Ordner, den du in `config.json` unter `medien.media_packages` einträgst.
-Stufen: `skript`, `aufgenommen` (= Roh), `schnitt`, `bereit`, `live`. Videos aus dem Upload-Knopf legt der Server selbst an.
+Stufen: `aufgenommen` (= Roh), `schnitt`, `bereit`, `live`. Skripte sind Ideen mit `"als_skript": true`. `marke` ist eine Kanal-ID aus `config.json` → `marken`.
+Videos aus dem Upload-Knopf legt der Server selbst an.
 
 ## Welcher Upload-Weg passt?
 
@@ -162,7 +174,8 @@ Prüf die Datei danach mit dem Auge. Der Agent komprimiert nie selbst, damit nic
 | Datei | Aufgabe |
 |---|---|
 | `server.py` | Liefert das Board aus, streamt Videos, speichert den Stand, nimmt Uploads an. Nur Standardbibliothek |
-| `index.html` | Die ganze Oberfläche, ohne Build-Schritt |
+| `oberflaeche/` | Die Oberfläche (HTML, CSS, JavaScript), ohne Build-Schritt. `token.js` hängt das Token an jede Schreib-Anfrage |
+| `impulse.py` | Speicher und Regeln für Impulse (`impulse.json`) |
 | `mcp_server.py` | MCP „kommandozentrale“ (offizielles `mcp`-SDK, stdio). Spricht über HTTP mit dem laufenden Server |
 | `agent_ausloeser.py` | Thread im Server: prüft ohne KI und startet `claude -p` nur bei Arbeit |
 | `einstellungen.py` | Liest `config.example.json`, `config.json` und `.env` |
@@ -177,7 +190,7 @@ Das Board hat kein Login. Diese Schutzmaßnahmen sind eingebaut:
   `sicherheit.erlaubte_hosts` (bzw. `CCC_ERLAUBTE_HOSTS`). Andere Host-Header bekommen 403. Das verhindert DNS-Rebinding.
   Nutzt du einen privaten Tunnel (z. B. Tailscale), trag dessen Namen dort ein, sonst lädt das Board am Handy nicht.
 - **Schreiben nur vom eigenen Board:** POST-Anfragen mit fremdem `Origin`/`Referer` werden abgewiesen (403).
-  Die JSON-Routen (`/api/state`, `/api/item`, `/api/ideen`) verlangen `Content-Type: application/json` (sonst 415),
+  Die JSON-Routen (`/api/state`, `/api/item`, `/api/ideen`, `/api/impulse`, `/api/marke`, `/api/idee_verknuepfen`) verlangen `Content-Type: application/json` (sonst 415),
   damit eine fremde Webseite nicht mit einem einfachen Formular Daten einschleusen kann.
 - **Geteiltes Token:** Beim ersten Start legt der Server ein zufälliges Token in `.ccc-token` ab (nicht eingecheckt).
   Board, MCP und Auslöser senden es bei jedem POST als `X-CCC-Token`. Abschalten mit `"sicherheit": {"token": false}`.
@@ -217,8 +230,13 @@ Danke an das Community-Review, das mehrere dieser Punkte gefunden hat.
 - **Kein Login im Board.** Der Server hört standardmäßig nur auf `127.0.0.1`. Fürs Handy einen privaten Tunnel nutzen
   (z. B. Tailscale) und dessen Namen in `sicherheit.erlaubte_hosts` eintragen, nie offen ins Internet stellen.
   Wer das Board im Tunnel öffnen kann, kann auch das Token lesen: Der Tunnel muss privat bleiben.
+- **Nicht enthalten** sind die Agenten-Knöpfe an Impulsen („Rat holen“, „Recherchiere weiter“), Diktat, Teleprompter und Kamera.
+  Die Oberfläche zeigt dafür keine Knöpfe; unbekannte Adressen unter `/api/` antworten mit „In der Vorlage nicht enthalten“.
 - Einzelnutzer-Werkzeug, getestet unter Windows 11 mit Python 3.12. macOS/Linux sollten laufen, sind aber weniger erprobt.
 
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).
+
+Mitgeliefert unter `oberflaeche/lib/`: [GSAP](https://gsap.com) mit ScrollTrigger für die Animationen. GSAP steht nicht unter MIT,
+sondern unter der eigenen Lizenz von GreenSock: https://gsap.com/standard-license

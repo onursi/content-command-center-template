@@ -56,6 +56,9 @@ ANZEIGENAME = CONFIG.get("anzeigename", "Content-Pipeline")
 
 DATA_FILE = _pfad(CONFIG["daten"]["inhalte"])
 STATE_FILE = _pfad(CONFIG["daten"]["stand"])
+IMPULSE_FILE = _pfad(CONFIG["daten"].get("impulse", "impulse.json"))
+# Kanäle für die Kanalauswahl der Oberfläche (id, name, farbe)
+MARKEN = [m for m in CONFIG.get("marken", []) if isinstance(m, dict) and m.get("id")]
 
 # Board-Adresse  ->  Ordner auf der Platte
 MEDIEN = tuple((f"{name}/", _pfad(ordner)) for name, ordner in CONFIG["medien"].items())
@@ -132,5 +135,7 @@ def erster_start():
         shutil.copyfile(demo / "data.json", DATA_FILE)
     if not STATE_FILE.is_file() and (demo / "state.json").is_file():
         shutil.copyfile(demo / "state.json", STATE_FILE)
+    if not IMPULSE_FILE.is_file() and (demo / "impulse.json").is_file():
+        shutil.copyfile(demo / "impulse.json", IMPULSE_FILE)
     for _, ordner in MEDIEN:
         ordner.mkdir(parents=True, exist_ok=True)
